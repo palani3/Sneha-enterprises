@@ -1,0 +1,27 @@
+# Static export (Next.js `output: "export"`) — Apache config for the web root.
+# Upload the CONTENTS of the `out/` folder (this file included) directly into
+# your host's web root (e.g. public_html/), not the `out` folder itself.
+
+DirectoryIndex index.html
+
+# Next.js emits both "route.html" and "route/index.html" for the same page.
+# MultiViews content-negotiation can pick the wrong one (or 403) when both
+# exist — force exact matching instead.
+Options -MultiViews
+Options -Indexes
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_mime.c>
+  AddType text/plain .txt
+  AddType image/webp .webp
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+</IfModule>
